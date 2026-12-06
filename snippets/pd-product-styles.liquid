@@ -1,0 +1,243 @@
+{%- comment -%}
+  Phonetic Designs product page polish + Customix speed hints.
+  Rendered from layout/theme.liquid on product templates only.
+  - Preconnects to the Customix CDN so the personalizer starts sooner.
+  - Restyles the Horizon product info column and the Customix options
+    (which render in the light DOM under #cm-options) to the brand look.
+{%- endcomment -%}
+<link rel="preconnect" href="https://cdn.customix.io" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.customix.io">
+<style>
+  .product-information {
+    --pd-ink: var(--pd-navy, #0b1424);
+    --pd-accent: var(--pd-gold, #e2b74a);
+    --pd-soft: #f4f5f7;
+    --pd-border: #dfe2e8;
+  }
+
+  /* ---------- Title + price ---------- */
+  .product-information .product-details h1 {
+    font-family: var(--pd-font-display);
+    font-weight: var(--pd-font-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+    color: var(--pd-ink);
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.6rem);
+    margin: 0;
+  }
+
+  .product-information .product-details product-price,
+  .product-information .product-details product-price .price {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--pd-ink);
+  }
+
+  /* ---------- Variant pickers (Color / Size) ---------- */
+  .product-information .variant-option legend,
+  #cm-options .cm-form-field > div:first-child label {
+    font-family: var(--pd-font-display);
+    font-weight: var(--pd-font-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.82rem;
+    color: var(--pd-ink);
+  }
+
+  .product-information .variant-option--buttons {
+    gap: 8px;
+  }
+
+  .product-information .variant-option--equal-width-buttons {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+
+  .product-information .variant-option__button-label {
+    min-height: 42px;
+    border-radius: 999px;
+    border-color: var(--pd-border);
+    font-size: 0.88rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .product-information .variant-option__button-label:hover {
+    border-color: var(--pd-ink);
+  }
+
+  .product-information .variant-option__button-label:has(input:checked) {
+    background: var(--pd-ink);
+    border-color: var(--pd-ink);
+    color: #fff;
+  }
+
+  /* ---------- Customix: card container ---------- */
+  #cm-options {
+    margin-block: 8px 4px;
+  }
+
+  #cm-options .cm-form {
+    gap: 22px;
+    padding: 20px;
+    border: 1px solid var(--pd-border);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  #cm-options .cm-form-label__required {
+    color: #c8334a;
+  }
+
+  /* Choice lists (Connection / Branch): wrap radios into chips */
+  #cm-options .cm-form-field div:has(> button.cm-radio) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #cm-options button.cm-radio {
+    gap: 0;
+    padding: 9px 16px;
+    border: 1px solid var(--pd-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pd-ink);
+    min-height: 40px;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  #cm-options button.cm-radio > span:first-child {
+    display: none;
+  }
+
+  #cm-options button.cm-radio > span:last-child {
+    font-size: 0.88rem;
+    line-height: 1.2;
+    color: inherit;
+  }
+
+  #cm-options button.cm-radio:hover {
+    border-color: var(--pd-ink);
+  }
+
+  #cm-options button.cm-radio[aria-checked='true'] {
+    background: var(--pd-ink);
+    border-color: var(--pd-ink);
+    color: #fff;
+  }
+
+  #cm-options button.cm-radio:focus-visible {
+    outline: 2px solid var(--pd-accent);
+    outline-offset: 2px;
+  }
+
+  /* Design picker grid */
+  #cm-options .cm-swatch-list {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 2px;
+    overscroll-behavior: contain;
+  }
+
+  #cm-options .cm-swatch {
+    border: 1px solid var(--pd-border);
+    border-radius: 10px;
+    background: var(--pd-soft);
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #cm-options .cm-swatch:hover {
+    border-color: var(--pd-ink);
+  }
+
+  #cm-options .cm-swatch[data-selected='true'] {
+    border-color: var(--pd-accent);
+    box-shadow: 0 0 0 2px var(--pd-accent);
+  }
+
+  #cm-options .cm-swatch__icon {
+    background: var(--pd-accent);
+  }
+
+  /* Text inputs */
+  #cm-options input.cm-input,
+  #cm-options textarea {
+    height: 46px;
+    border: 1px solid var(--pd-border);
+    border-radius: 8px;
+    padding-inline: 14px;
+    font-size: 16px; /* stops iOS zoom on focus */
+  }
+
+  #cm-options input.cm-input:focus {
+    border-color: var(--pd-ink);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(11 20 36 / 0.12);
+  }
+
+  #cm-options .cm-form-help {
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+
+  /* ---------- Buy buttons ---------- */
+  .product-information .add-to-cart-button,
+  .product-information #customix-add-to-cart {
+    min-height: 54px;
+    border-radius: 8px;
+    background: var(--pd-ink);
+    color: #fff;
+    font-family: var(--pd-font-display);
+    font-weight: var(--pd-font-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .product-information .add-to-cart-button:hover,
+  .product-information #customix-add-to-cart:hover {
+    background: var(--pd-accent);
+    color: var(--pd-ink);
+  }
+
+  /* ---------- Trust row (custom liquid block) ---------- */
+  .pd-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 14px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--pd-border);
+    font-size: 0.82rem;
+    color: #4b5563;
+  }
+
+  .pd-trust li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pd-trust li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pd-accent);
+    flex: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    #cm-options .cm-form {
+      padding: 16px;
+    }
+
+    #cm-options .cm-swatch-list {
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      max-height: 300px;
+    }
+  }
+</style>

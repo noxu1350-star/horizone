@@ -46,7 +46,7 @@
             "aspect_ratio": "adapt",
             "constrain_to_viewport": true,
             "media_fit": "contain",
-            "media_radius": 0,
+            "media_radius": 12,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -298,6 +298,13 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "custom_liquid_pdtrust": {
+              "type": "custom-liquid",
+              "name": "Trust row",
+              "settings": {
+                "custom_liquid": "<ul class=\"pd-trust\"><li>Veteran-owned</li><li>Printed to order</li><li>Secure checkout</li></ul>"
+              }
             }
           },
           "block_order": [
@@ -305,6 +312,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "custom_liquid_pdtrust",
             "text_aEtTtq"
           ]
         }
@@ -315,7 +323,7 @@
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": false,
+        "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
