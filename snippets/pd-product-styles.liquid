@@ -254,5 +254,23 @@
       grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
       max-height: 300px;
     }
+
+    /* Customix sticky mobile preview: smaller, solid band so options stay readable */
+    .cm-snapshot-drawer {
+      height: 190px !important;
+      background: #fff;
+      border-bottom: 1px solid #dfe2e8;
+      box-shadow: 0 6px 16px rgba(10, 22, 48, 0.12);
+    }
+
+    .cm-snapshot-drawer .cm-snapshot-drawer__img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cm-snapshot-drawer .cm-preview__zoom {
+      display: none;
+    }
   }
 </style>
