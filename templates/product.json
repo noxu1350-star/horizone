@@ -124,36 +124,10 @@
                 "padding-inline-end": 0
               },
               "blocks": {
-                "text_xrnftG": {
-                  "type": "text",
-                  "name": "t:names.product_title",
-                  "settings": {
-                    "text": "<h2 class=\"pd-old-title\">{{ closest.product.title }}</h2>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "custom_liquid_pdrange": {
                   "type": "custom-liquid",
                   "settings": {
-                    "custom_liquid": "{%- if product.price_varies -%}<p class=\"pd-old-range\">{{ product.price_min | money }} – {{ product.price_max | money }}</p>{%- else -%}<p class=\"pd-old-range\">{{ product.price | money }}</p>{%- endif -%}"
+                    "custom_liquid": "<h2 class=\"pd-old-title\">{{ product.title }}</h2>{%- if product.price_varies -%}<p class=\"pd-old-range\">{{ product.price_min | money }} – {{ product.price_max | money }}</p>{%- else -%}<p class=\"pd-old-range\">{{ product.price | money }}</p>{%- endif -%}"
                   }
                 },
                 "custom_liquid_pdmeta": {
@@ -164,7 +138,6 @@
                 }
               },
               "block_order": [
-                "text_xrnftG",
                 "custom_liquid_pdrange",
                 "custom_liquid_pdmeta"
               ]
@@ -304,7 +277,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2 class=\"pd-old-related\">Related products</h2>",
+            "text": "<h2>Related products</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
