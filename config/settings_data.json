@@ -110,7 +110,7 @@
         "disabled": false,
         "settings": {
           "hide_preview": false,
-          "show_preview_by_default": false,
+          "show_preview_by_default": true,
           "hide_preview_design_btn": false,
           "show_close_button": false,
           "border_radius": 10,
