@@ -1,5 +1,7 @@
 {%- comment -%}
-  Phonetic Designs product page polish + Customix speed hints.
+  Phonetic Designs product page: matches the old phonetic-designs.com product page
+  (Allerta Stencil headings, red #DD3032 price/button, dark title banner, tabs)
+  + Customix speed hints.
   Rendered from layout/theme.liquid on product templates only.
   - Preconnects to the Customix CDN so the personalizer starts sooner.
   - Restyles the Horizon product info column and the Customix options
@@ -7,42 +9,100 @@
 {%- endcomment -%}
 <link rel="preconnect" href="https://cdn.customix.io" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.customix.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Poppins:wght@500&display=swap">
 <style>
-  .product-information {
-    --pd-ink: var(--pd-navy, #0b1424);
-    --pd-accent: var(--pd-gold, #e2b74a);
+  .product-information,
+  .pd-old-tabs {
+    --pd-ink: #333333;
+    --pd-accent: #dd3032;
+    --pd-link: #cc3366;
     --pd-soft: #f4f5f7;
     --pd-border: #dfe2e8;
-  }
-
-  /* ---------- Title + price ---------- */
-  .product-information .product-details h1 {
-    font-family: var(--pd-font-display);
-    font-weight: var(--pd-font-weight);
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    line-height: 1.02;
+    --pd-stencil: "Allerta Stencil", sans-serif;
+    --pd-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--pd-body);
     color: var(--pd-ink);
-    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.6rem);
-    margin: 0;
   }
 
+  /* ---------- Title banner (matches the old store) ---------- */
+  .pd-old-banner {
+    background: #2e2e2e;
+    padding: 34px 20px;
+    text-align: center;
+  }
+
+  .pd-old-banner h1 {
+    margin: 0;
+    color: #fff;
+    font-family: "Allerta Stencil", sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  /* ---------- Title, price range, SKU / category ---------- */
+  .product-information .pd-old-title {
+    margin: 0;
+    font-family: var(--pd-stencil);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--pd-ink);
+  }
+
+  .product-information .pd-old-range {
+    margin: 0;
+    font-family: var(--pd-stencil);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+    color: var(--pd-accent);
+  }
+
+  .product-information .pd-old-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 1rem;
+    color: var(--pd-ink);
+  }
+
+  .product-information .pd-old-meta a,
+  .pd-old-tabs a {
+    color: var(--pd-link);
+    text-decoration: none;
+  }
+
+  /* Selected variant price, shown just above Add to cart */
   .product-information .product-details product-price,
   .product-information .product-details product-price .price {
-    font-size: 1.35rem;
+    font-size: 1.1rem;
     font-weight: 600;
-    color: var(--pd-ink);
+    color: #77a464;
   }
 
   /* ---------- Variant pickers (Color / Size) ---------- */
   .product-information .variant-option legend,
+  .product-information .variant-option label,
   #cm-options .cm-form-field > div:first-child label {
-    font-family: var(--pd-font-display);
-    font-weight: var(--pd-font-weight);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.82rem;
+    font-family: var(--pd-stencil);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    font-size: 1rem;
     color: var(--pd-ink);
+  }
+
+  /* Color / Size dropdowns */
+  .product-information .variant-option select,
+  .product-information .variant-option__select {
+    min-height: 46px;
+    border: 1px solid #cfcfcf;
+    border-radius: 4px;
+    font-family: var(--pd-body);
+    font-size: 1rem;
+    color: var(--pd-ink);
+    background-color: #fff;
   }
 
   .product-information .variant-option--buttons {
@@ -122,8 +182,8 @@
   }
 
   #cm-options button.cm-radio[aria-checked='true'] {
-    background: var(--pd-ink);
-    border-color: var(--pd-ink);
+    background: var(--pd-accent);
+    border-color: var(--pd-accent);
     color: #fff;
   }
 
@@ -191,58 +251,128 @@
     border-radius: 8px;
     background: #fff;
     color: var(--pd-ink);
-    font-family: var(--pd-font-display);
+    font-family: var(--pd-stencil);
     font-weight: var(--pd-font-weight);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     box-shadow: 0 -6px 18px rgb(11 20 36 / 0.08);
   }
 
-  /* ---------- Buy buttons ---------- */
+  /* ---------- Buy buttons (red, Poppins, like the old store) ---------- */
   .product-information .add-to-cart-button,
   .product-information #customix-add-to-cart {
-    min-height: 54px;
-    border-radius: 8px;
-    background: var(--pd-ink);
+    min-height: 52px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--pd-accent);
     color: #fff;
-    font-family: var(--pd-font-display);
-    font-weight: var(--pd-font-weight);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: "Poppins", var(--pd-body);
+    font-weight: 500;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: 0;
   }
 
   .product-information .add-to-cart-button:hover,
   .product-information #customix-add-to-cart:hover {
-    background: var(--pd-accent);
+    background: #b8262a;
+    color: #fff;
+  }
+
+  .product-information .add-to-cart-button:disabled,
+  .product-information .add-to-cart-button[disabled] {
+    opacity: 0.5;
+  }
+
+  /* ---------- Tabs: Description / Additional information / Reviews ---------- */
+  .pd-old-tabs > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pd-old-tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid #d3ced2;
+  }
+
+  .pd-old-tabs__nav label {
+    display: block;
+    padding: 10px 18px;
+    border: 1px solid #d3ced2;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: #ebe9eb;
+    font-family: var(--pd-stencil);
+    font-size: 1rem;
+    color: #515151;
+    cursor: pointer;
+  }
+
+  #pd-tab-desc:checked ~ .pd-old-tabs__nav label[for="pd-tab-desc"],
+  #pd-tab-info:checked ~ .pd-old-tabs__nav label[for="pd-tab-info"],
+  #pd-tab-rev:checked ~ .pd-old-tabs__nav label[for="pd-tab-rev"] {
+    background: #fff;
+    color: var(--pd-ink);
+    margin-bottom: -1px;
+    padding-bottom: 11px;
+  }
+
+  .pd-old-tabs > input:focus-visible + input + input ~ .pd-old-tabs__nav,
+  .pd-old-tabs > input:focus-visible ~ .pd-old-tabs__nav {
+    outline: 2px solid var(--pd-accent);
+    outline-offset: 2px;
+  }
+
+  .pd-old-tabs__panel {
+    display: none;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  #pd-tab-desc:checked ~ .pd-old-tabs__panel--desc,
+  #pd-tab-info:checked ~ .pd-old-tabs__panel--info,
+  #pd-tab-rev:checked ~ .pd-old-tabs__panel--rev {
+    display: block;
+  }
+
+  .pd-old-tabs__panel h2 {
+    margin: 0 0 14px;
+    font-family: var(--pd-stencil);
+    font-weight: 400;
+    font-size: 1.6rem;
     color: var(--pd-ink);
   }
 
-  /* ---------- Trust row (custom liquid block) ---------- */
-  .pd-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
+  .pd-old-attrs {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .pd-old-attrs th,
+  .pd-old-attrs td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .pd-old-attrs th {
+    width: 160px;
+    font-weight: 700;
+  }
+
+  .pd-old-related {
     margin: 0;
-    padding: 14px 0 0;
-    list-style: none;
-    border-top: 1px solid var(--pd-border);
-    font-size: 0.82rem;
-    color: #4b5563;
-  }
-
-  .pd-trust li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .pd-trust li::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--pd-accent);
-    flex: none;
+    font-family: "Allerta Stencil", sans-serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    color: #333;
   }
 
   @media screen and (max-width: 749px) {

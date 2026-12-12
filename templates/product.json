@@ -34,19 +34,19 @@
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
-            "slideshow_controls_style": "counter",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 96,
             "thumbnail_radius": 0,
-            "aspect_ratio": "adapt",
+            "aspect_ratio": "1",
             "constrain_to_viewport": true,
             "media_fit": "contain",
-            "media_radius": 12,
+            "media_radius": 0,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -128,7 +128,7 @@
                   "type": "text",
                   "name": "t:names.product_title",
                   "settings": {
-                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "text": "<h2 class=\"pd-old-title\">{{ closest.product.title }}</h2>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -150,51 +150,29 @@
                   },
                   "blocks": {}
                 },
-                "price_tVjtKg": {
-                  "type": "price",
+                "custom_liquid_pdrange": {
+                  "type": "custom-liquid",
                   "settings": {
-                    "show_sale_price_first": true,
-                    "show_installments": false,
-                    "show_tax_info": false,
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "alignment": "left",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "text_color": "",
-                    "padding-block-start": 4,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
+                    "custom_liquid": "{%- if product.price_varies -%}<p class=\"pd-old-range\">{{ product.price_min | money }} – {{ product.price_max | money }}</p>{%- else -%}<p class=\"pd-old-range\">{{ product.price | money }}</p>{%- endif -%}"
+                  }
+                },
+                "custom_liquid_pdmeta": {
+                  "type": "custom-liquid",
+                  "settings": {
+                    "custom_liquid": "{%- liquid\n  assign pd_cat = blank\n  for c in product.collections\n    unless c.handle == \"create-your-gear\" or c.handle == \"frontpage\" or c.handle == \"all\"\n      assign pd_cat = c\n      break\n    endunless\n  endfor\n-%}<div class=\"pd-old-meta\"><span>SKU: {{ product.selected_or_first_available_variant.sku | default: \"N/A\" }}</span>{%- if pd_cat != blank -%}<span>Category: <a href=\"{{ pd_cat.url }}\">{{ pd_cat.title }}</a></span>{%- endif -%}</div>"
+                  }
                 }
               },
               "block_order": [
                 "text_xrnftG",
-                "price_tVjtKg"
+                "custom_liquid_pdrange",
+                "custom_liquid_pdmeta"
               ]
-            },
-            "divider_VJhene": {
-              "type": "_divider",
-              "name": "t:names.divider",
-              "settings": {
-                "thickness": 1,
-                "corner_radius": "square",
-                "divider_color": "{{ settings.color_palette.color2 }}",
-                "width_percent": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0
-              },
-              "blocks": {}
             },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
-                "variant_style": "buttons",
+                "variant_style": "dropdowns",
                 "show_swatches": false,
                 "option_label_text_color": "",
                 "variant_style_class": "default",
@@ -273,47 +251,34 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
+            "price_tVjtKg": {
+              "type": "price",
               "settings": {
-                "text": "{{ closest.product.description }}",
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "paragraph",
                 "width": "100%",
-                "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
-                "wrap": "pretty",
                 "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
+                "padding-block-start": 4,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
               "blocks": {}
-            },
-            "custom_liquid_pdtrust": {
-              "type": "custom-liquid",
-              "name": "Trust row",
-              "settings": {
-                "custom_liquid": "<ul class=\"pd-trust\"><li>Veteran-owned</li><li>Printed to order</li><li>Secure checkout</li></ul>"
-              }
             }
           },
           "block_order": [
             "group_icgrde",
-            "divider_VJhene",
             "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi",
-            "custom_liquid_pdtrust",
-            "text_aEtTtq"
+            "price_tVjtKg",
+            "buy_buttons_eYQEYi"
           ]
         }
       },
@@ -339,7 +304,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h3>You may also like </h3>",
+            "text": "<h2 class=\"pd-old-related\">Related products</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -473,10 +438,32 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "pd_old_banner": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"pd-old-banner\"><h1>{{ product.title }}</h1></div>",
+        "background_color": "",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "pd_old_tabs": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"pd-old-tabs\">\n  <input type=\"radio\" name=\"pd-tab\" id=\"pd-tab-desc\" checked>\n  <input type=\"radio\" name=\"pd-tab\" id=\"pd-tab-info\">\n  <input type=\"radio\" name=\"pd-tab\" id=\"pd-tab-rev\">\n  <ul class=\"pd-old-tabs__nav\">\n    <li><label for=\"pd-tab-desc\">Description</label></li>\n    <li><label for=\"pd-tab-info\">Additional information</label></li>\n    <li><label for=\"pd-tab-rev\">Reviews (0)</label></li>\n  </ul>\n  <div class=\"pd-old-tabs__panel pd-old-tabs__panel--desc\"><h2>Description</h2><div class=\"rte\">{{ product.description }}</div></div>\n  <div class=\"pd-old-tabs__panel pd-old-tabs__panel--info\"><h2>Additional information</h2>\n    <table class=\"pd-old-attrs\"><tbody>\n      <tr><th>Weight</th><td>{%- assign v = product.selected_or_first_available_variant -%}{%- if v.weight > 0 -%}{{ v.weight | weight_with_unit }}{%- else -%}N/A{%- endif -%}</td></tr>\n      {%- for option in product.options_with_values -%}<tr><th>{{ option.name }}</th><td>{{ option.values | join: \", \" }}</td></tr>{%- endfor -%}\n    </tbody></table>\n  </div>\n  <div class=\"pd-old-tabs__panel pd-old-tabs__panel--rev\"><h2>Reviews</h2><p>There are no reviews yet.</p></div>\n</div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 32,
+        "padding-block-end": 16
+      }
     }
   },
   "order": [
+    "pd_old_banner",
     "main",
+    "pd_old_tabs",
     "product_recommendations_qggXJq"
   ]
 }
